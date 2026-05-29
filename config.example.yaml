@@ -1,0 +1,111 @@
+sources:
+  - name: example_source
+    type: example
+    url: "https://example.com/jobs"
+    enabled: true
+
+  - name: naukri_jobs
+    type: naukri
+    url: "https://www.naukri.com/python-jobs"
+    enabled: false
+
+  - name: indeed_jobs
+    type: indeed
+    url: "https://www.indeed.com/q-software-developer-jobs.html"
+    enabled: false
+
+  - name: x_jobs
+    type: x_jobs
+    url: "https://x.com/jobs"
+    enabled: false
+
+  - name: company_career_page
+    type: generic_html
+    url: "https://careers.example.com/jobs"
+    posting_selector: "a.job-listing"
+    title_selector: "h2.job-title"
+    description_selector: "p.job-summary"
+    url_attr: "href"
+    enabled: false
+
+  - name: jobs_rss_feed
+    type: rss
+    url: "https://example.com/jobs/rss"
+    enabled: false
+
+  - name: weworkremotely_jobs
+    type: rss
+    url: "https://weworkremotely.com/categories/remote-programming-jobs.rss"
+    enabled: false
+
+  - name: jobs_json_api
+    type: json_api
+    url: "https://example.com/api/jobs"
+    item_path: "data.jobs"
+    title_field: "title"
+    url_field: "apply_url"
+    description_field: "summary"
+    enabled: false
+
+whatsapp:
+  provider: twilio
+  account_sid: "YOUR_TWILIO_ACCOUNT_SID"  # or set TWILIO_ACCOUNT_SID in GitHub secrets
+  auth_token: "YOUR_TWILIO_AUTH_TOKEN"      # or set TWILIO_AUTH_TOKEN in GitHub secrets
+  from_number: "whatsapp:+1415XXXXXXX"      # or set WHATSAPP_FROM in GitHub secrets
+  to_number: "whatsapp:+919XXXXXXXXX"        # or set WHATSAPP_TO in GitHub secrets
+  enabled: false
+  # Optional Twilio WhatsApp template
+  # content_sid: "HXb5b62575e6e4ff6129ad7c8efe1f983e"
+  # content_variables:
+  #   1: "12/1"
+  #   2: "3pm"
+
+# Example Meta WhatsApp Business API configuration
+# provider: meta
+# access_token: "YOUR_META_WHATSAPP_ACCESS_TOKEN" # or set META_WHATSAPP_ACCESS_TOKEN
+# phone_number_id: "YOUR_PHONE_NUMBER_ID"          # or set META_PHONE_NUMBER_ID
+# api_version: "v16.0"
+# to_number: "919XXXXXXXXX"                       # or set WHATSAPP_TO
+# enabled: false
+
+# Example Meta WhatsApp Business API configuration
+# provider: meta
+# access_token: "YOUR_META_WHATSAPP_ACCESS_TOKEN"
+# phone_number_id: "YOUR_PHONE_NUMBER_ID"
+# api_version: "v16.0"
+# to_number: "919XXXXXXXXX"
+# enabled: false
+
+search:
+  gmail_only: false
+  google_form_only: false
+  include_sources:
+    - example_source
+  profile:
+    enabled: true
+    name: "Manas Chaurasia"
+    title_keywords:
+      - "senior business analyst"
+      - "business analyst"
+      - "product analyst"
+      - "research analyst"
+    skills:
+      - "sql"
+      - "python"
+      - "tableau"
+      - "power bi"
+      - "ai"
+      - "automation"
+      - "analytics"
+      - "bigquery"
+      - "redshift"
+      - "gcp"
+    industries:
+      - "healthtech"
+      - "saas"
+      - "healthcare"
+      - "financial services"
+    require_any_skills: true
+
+storage:
+  history_file: "history.json"
